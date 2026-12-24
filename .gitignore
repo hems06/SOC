@@ -10,3 +10,9 @@ backend/build/
 backend/dist/
 backend/*.spec
 frontend/dist/
+
+# Local databases and generated output
+*.db
+reports/
+evidence/
+.venv/
