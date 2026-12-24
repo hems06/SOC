@@ -82,7 +82,7 @@ class BaseScanner(ABC):
     def __init__(self, db: Session, project: Project, scan: Scan):
         self.db = db
         self.project = project
-        self.scan = scan
+        self.scan_record = scan
         self._finding_counter = self._get_next_finding_counter()
         self._evidence_counter = self._get_next_evidence_counter()
 
@@ -124,7 +124,7 @@ class BaseScanner(ABC):
         finding = Finding(
             finding_id=self._next_finding_id(),
             project_id=self.project.id,
-            scan_id=self.scan.id,
+            scan_id=self.scan_record.id,
             title=base_finding.title,
             severity=base_finding.severity,
             confidence=base_finding.confidence,
@@ -181,7 +181,7 @@ class BaseScanner(ABC):
 
     def update_progress(self, progress: int):
         """Update scan progress."""
-        self.scan.progress = min(progress, 100)
+        self.scan_record.progress = min(progress, 100)
         self.db.commit()
 
     @abstractmethod

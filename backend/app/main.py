@@ -49,10 +49,6 @@ else:
 async def serve_frontend():
     return FileResponse(os.path.join(frontend_build_dir, "index.html"))
 
-# Mount static files (this will catch any remaining routes that aren't defined above)
-app.mount("/", StaticFiles(directory=frontend_build_dir), name="static")
-
-
 @app.get("/api/health")
 async def health():
     return {"status": "healthy", "safe_mode": settings.safe_mode}
@@ -66,6 +62,10 @@ async def get_config():
         "target_url": settings.target_url,
         "target_repo": settings.target_repo,
     }
+
+
+# Mount static files (this will catch any remaining routes that aren't defined above)
+app.mount("/", StaticFiles(directory=frontend_build_dir), name="static")
 
 
 if __name__ == "__main__":
